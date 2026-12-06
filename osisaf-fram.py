@@ -362,20 +362,21 @@ def plotFramGraph(inputFileName, outputFileName, title, ymax):
 	memoryData = plotCumSum(ax, lines, dates, -4, '2022/23', (0.0,0.69,0.94), memoryData)
 	memoryData = plotCumSum(ax, lines, dates, -3, '2023/24', (0.3,0.44,0.4), memoryData)
 	memoryData = plotCumSum(ax, lines, dates, -2, '2024/25', (0,0.44,0.75), memoryData)
+	memoryData = plotCumSum(ax, lines, dates, -1, '2025/26', (0.0,0.13,0.38), memoryData)
 	
-	#numberOfDays = len(memoryData)
-	#print(numberOfDays)
-	#cum25 = np.cumsum(np.array(memoryData, dtype='float32'))/1000000.0
-	#padded25 = np.pad(cum25, (0, 365 - numberOfDays), 'constant', constant_values=(np.nan,))	
-	#ax.plot(dates, padded25, label="2025/26", color=(1.0,0,0), linewidth=3);
-	
-	line = lines[-1].split(",")
-	line25 = np.append(memoryData, (np.array([i.lstrip() for i in np.array(line[1:])])))
-	numberOfDays = len(line25)
+	numberOfDays = len(memoryData)
 	print(numberOfDays)
-	cum25 = np.cumsum(line25.astype(float))/1000000.0
-	padded25 = np.pad(cum25, (0, 365 - numberOfDays), 'constant', constant_values=(np.nan,))
-	ax.plot(dates, padded25, label="2025/26", color=(1.0,0,0), linewidth=3);
+	cum25 = np.cumsum(np.array(memoryData, dtype='float32'))/1000000.0
+	padded25 = np.pad(cum25, (0, 365 - numberOfDays), 'constant', constant_values=(np.nan,))	
+	ax.plot(dates, padded25, label="2026/27", color=(1.0,0,0), linewidth=3);
+	
+	#line = lines[-1].split(",")
+	#line25 = np.append(memoryData, (np.array([i.lstrip() for i in np.array(line[1:])])))
+	#numberOfDays = len(line25)
+	#print(numberOfDays)
+	#cum25 = np.cumsum(line25.astype(float))/1000000.0
+	#padded25 = np.pad(cum25, (0, 365 - numberOfDays), 'constant', constant_values=(np.nan,))
+	#ax.plot(dates, padded25, label="2025/26", color=(1.0,0,0), linewidth=3);
 	
 	
 	ax.set_ylabel("10$^6$ km$^2$")
@@ -623,6 +624,7 @@ if auto:
 		appendToCsvFile(framData, framFilename)
 		appendToCsvFile(framDataFjl, framFjlFilename)
 	print('inside precalculate', yesterday, latestDate)
+
 	refdate = datetime(2017,6,1)
 	date = latestDate + timedelta(days = 1) #
 	hasnew = False
